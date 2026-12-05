@@ -3,7 +3,7 @@
 // and writes /output/dossier.json with make.fun's buildDossier, exactly as the
 // scorer rebuilds it. Outside the grader, MAKEFUN_OUTPUT_DIR stands in for
 // /output. Standard library only; runs on Node 22 as-is, no build, no install.
-import { cpSync, existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,7 +29,6 @@ function handIn(): void {
   requireDir(GAME_DIR, 'game');
   requireDir(SHOTS_DIR, 'screenshots');
 
-  rmSync(OUT_DIR, { recursive: true, force: true });
   mkdirSync(OUT_DIR, { recursive: true });
   cpSync(GAME_DIR, join(OUT_DIR, 'game'), { recursive: true });
   cpSync(SHOTS_DIR, join(OUT_DIR, 'screenshots'), { recursive: true });
